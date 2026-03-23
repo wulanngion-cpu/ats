@@ -1,0 +1,399 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(120deg, #0a192f, #1e3a8a, #f8fafc);
+  color: #0f172a;
+}
+
+/* untuk HALAMAN HOME*/
+.home-page {
+  background: url('kampus.jpeg') no-repeat center center fixed;
+  background-size: cover;
+  color: #f8fafc;
+  position: relative;
+}
+
+.home-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 31, 68, 0.65);
+  z-index: -1;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid #e2e8f0;
+  z-index: 100;
+}
+
+.home-page .navbar {
+  background: rgba(0,0,0,0.5);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(15px);
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.logo-area h1 {
+  font-size: 20px;
+  margin: 0;
+  color: #1e3a8a;
+}
+
+.home-page .logo-area h1 {
+  color: #ffffff;
+}
+
+/* =========================
+   NAV LINK
+========================= */
+nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #334155;
+  font-weight: 500;
+  position: relative;
+}
+
+.home-page nav a {
+  color: #ffffff;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: #2563eb;
+  left: 0;
+  bottom: -5px;
+  transition: 0.3s;
+}
+
+.home-page nav a::after {
+  background: #ffffff;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+nav a.active {
+  color: #2563eb;
+}
+
+.home-page nav a.active,
+.home-page nav a:hover {
+  color: #64b5f6;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container {
+  padding: 40px;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: white;
+  padding: 60px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-page .hero {
+  background: rgba(30, 58, 138, 0.85);
+  border-radius: 25px;
+  padding: 60px 40px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  margin: 40px auto;
+  width: 85%;
+  max-width: 1000px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15), transparent);
+  top: -50%;
+  left: -50%;
+}
+
+.home-page .hero::before {
+  width: 300%;
+  height: 300%;
+  top: -100%;
+  left: -100%;
+  animation: glowHero 6s linear infinite;
+}
+
+@keyframes glowHero {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+#typing {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #ffffff;
+  position: relative;
+  z-index: 1;
+}
+
+.hero p {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================
+   INFO CARD
+========================= */
+.info-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-top: 25px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.home-page .info-card {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.9), rgba(10, 25, 47, 0.9));
+  border-radius: 20px;
+  color: #ffffff;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 85%;
+  max-width: 1000px;
+  margin: 0 auto 40px;
+}
+
+.home-page .info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+}
+
+.info-card ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 10px;
+}
+
+.info-card li {
+  margin: 8px 0;
+}
+
+/* =========================
+   GRID DOSEN
+========================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  align-items: start;
+}
+
+/* =========================
+   CARD DOSEN
+========================= */
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(37,99,235,0.3);
+}
+
+.card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid #2563eb;
+  margin-bottom: 10px;
+  object-fit: cover;
+}
+
+.card.focus {
+  transform: scale(1.12);
+  z-index: 10;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.card.dim {
+  opacity: 0.35;
+  transform: scale(0.95);
+  filter: blur(1px);
+}
+
+/* =========================
+   TABEL MATA KULIAH
+========================= */
+.table-modern {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.table-modern th {
+  background: #1e3a8a;
+  color: white;
+}
+
+.table-modern td,
+.table-modern th {
+  padding: 14px;
+  text-align: center;
+}
+
+.table-modern tr:hover {
+  background: #e0f2fe;
+}
+
+/* =========================
+   INPUT SEARCH
+========================= */
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  margin-bottom: 20px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+input:focus {
+  border-color: #2563eb;
+}
+
+/* =========================
+   ANIMASI
+========================= */
+.fade-in {
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-page {
+  opacity: 0;
+  animation: fadeInPage 0.5s forwards;
+}
+
+@keyframes fadeInPage {
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-out {
+  opacity: 0 !important;
+  transition: 0.3s;
+}
+
+a:active,
+.card:active {
+  transform: scale(0.98);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #f1f5f9;
+  color: #475569;
+  margin-top: 40px;
+}
+
+.home-page footer {
+  background: transparent;
+  color: #ffffff;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 20px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    margin: 5px 10px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  .card.focus {
+    transform: scale(1.05);
+  }
+
+  .home-page .hero,
+  .home-page .info-card {
+    width: 90%;
+    padding: 30px 20px;
+  }
+
+  #typing {
+    font-size: 22px;
+  }
+}

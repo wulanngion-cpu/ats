@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mata Kuliah</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="fade-page">
+
+  <header class="navbar">
+    <div class="logo-area">
+      <img src="LOGO POLIMDO.jpeg" class="logo" alt="Logo">
+      <h1>Mata Kuliah</h1>
+    </div>
+
+    <nav>
+      <a href="home.html"><i class="fa fa-home"></i> Home</a>
+      <a href="matakuliah.html" class="active"><i class="fa fa-book"></i> Mata Kuliah</a>
+      <a href="dosen.html"><i class="fa fa-user"></i> Dosen</a>
+    </nav>
+  </header>
+
+  <main class="container fade-in">
+    <input type="text" id="searchMK" placeholder="🔍 Cari mata kuliah..." onkeyup="filterMK()">
+
+    <table class="table-modern">
+      <tr>
+        <th>Kode</th>
+        <th>Mata Kuliah</th>
+        <th>SKS</th>
+      </tr>
+      <tr><td>IF101</td><td>Praktek Sistem Operasi</td><td>2</td></tr>
+      <tr><td>IF102</td><td>Wokrkshop Administrasi dan Manajemen Jaringan</td><td>2</td></tr>
+      <tr><td>IF103</td><td>Basis Data</td><td>2</td></tr>
+      <tr><td>IF104</td><td>Workshop Mobile Programming</td><td>2</td></tr>
+      <tr><td>IF105</td><td>Metode Numerik</td><td>2</td></tr>
+      <tr><td>IF106</td><td>Interaksi Manusia dan Komputer</td><td>2</td></tr>
+      <tr><td>IF107</td><td>Organisasi dan Arsitektur Komputer</td><td>2</td></tr>
+      <tr><td>IF108</td><td>Pemrograman Web</td><td>3</td></tr>
+      <tr><td>IF109</td><td>StatistikTeknik</td><td>2</td></tr>
+      <tr><td>IF110</td><td>Bahasa Inggris</td><td>2</td></tr>
+    </table>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Politeknik Negeri Manado</p>
+  </footer>
+
+  <script>
+    function filterMK() {
+      let input = document.getElementById("searchMK").value.toLowerCase();
+      let rows = document.querySelectorAll(".table-modern tr");
+
+      for (let i = 1; i < rows.length; i++) {
+        let text = rows[i].innerText.toLowerCase();
+        rows[i].style.display = text.includes(input) ? "" : "none";
+      }
+    }
+
+    document.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", function(e) {
+        if (this.href.includes(".html")) {
+          e.preventDefault();
+          document.body.classList.add("fade-out");
+          setTimeout(() => window.location = this.href, 300);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

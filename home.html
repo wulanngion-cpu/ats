@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Informatika</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="fade-page home-page">
+
+  <header class="navbar">
+    <div class="logo-area">
+      <img src="LOGO POLIMDO.jpeg" class="logo" alt="Logo">
+      <h1>Teknik Elektro</h1>
+    </div>
+
+    <nav>
+      <a href="home.html" class="active"><i class="fa fa-home"></i> Home</a>
+      <a href="matakuliah.html"><i class="fa fa-book"></i> Mata Kuliah</a>
+      <a href="dosen.html"><i class="fa fa-user"></i> Dosen</a>
+    </nav>
+  </header>
+
+  <main class="container fade-in">
+    <section class="hero">
+      <h2 id="typing"></h2>
+    </section>
+
+    <section class="info-card">
+      <h3><i class="fa fa-info-circle"></i> Informasi Jurusan</h3>
+      <ul>
+        <b>Teknik Elektro</b>
+    
+      </ul>
+            <li>Teknik Informatika</li>
+            <li>Teknik Komputer</li>
+            <li>Teknik Listrik</li>
+        </ul>
+    </section>
+
+    <section class="home-links">
+      <h3><i class="fa fa-link"></i> Link Terkait</h3>
+      <div class="link-list">
+        <a href="https://polimdo.ac.id" target="_blank">Website Polimdo</a>
+        <a href="https://elektro.polimdo.ac.id" target="_blank">Website Elektro Polimdo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Politeknik Negeri Manado</p>
+  </footer>
+
+  <script>
+    const text = "Welcome to the Electrical Engineering Department👨‍💻";
+    let i = 0;
+
+    function typing() {
+      if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 50);
+      }
+    }
+    typing();
+
+    document.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", function(e) {
+        if (this.href.includes(".html")) {
+          e.preventDefault();
+          document.body.classList.add("fade-out");
+          setTimeout(() => window.location = this.href, 300);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
